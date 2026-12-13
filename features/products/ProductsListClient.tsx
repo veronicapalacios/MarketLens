@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo, useEffect } from "react";
+import LogoutButton from "@/features/auth/LogoutButton";
 
 type Product = {
     id: number;
@@ -61,6 +62,7 @@ export default function ProductsListClient({ products: initialProducts }: Produc
     return (
         <section>
             <h1>Catálogo de productos</h1>
+            <LogoutButton/>
             {loading && <p>Cargando productos...</p>}
             {error && <p>{error}</p>}
             <div>
