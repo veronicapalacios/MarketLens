@@ -47,7 +47,7 @@ export default function ProductsListClient({ products: initialProducts }: Produc
             } 
         };
         fetchProducts();
-    }, [search]);
+    }, [search, category, minPrice, maxPrice]);
 
     const filteredProducts = useMemo(() => {
         return products.filter((product) => {
