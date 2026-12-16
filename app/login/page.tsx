@@ -13,7 +13,8 @@ type LoginResponse = {
     firstName: string;
     lastName: string;
     accessToken: string;
-}
+    refreshToken: string;
+};
 
 export default function LoginPage() {
     const [username, setUsername] = useState("");
@@ -67,6 +68,7 @@ export default function LoginPage() {
                         lastName: userData.lastName,
                     },
                     token: userData.accessToken,
+                    refreshToken: userData.refreshToken,
                 },
             });
 
