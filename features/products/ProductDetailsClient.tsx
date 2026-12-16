@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import ProductEditForm from "@/features/products/ProductEditForm";
 import { getStoredProducts, saveStoredProduct } from "@/lib/product-storage";
+import ProductDeleteButton from "@/features/products/ProductDeleteButton";
 
 //Defines the complete product data
 type Product = {
@@ -82,6 +83,7 @@ export default function ProductDetailsClient({
                 }}
                 onProductUpdated={handleProductUpdated}
             />
+            <ProductDeleteButton productId={currentProduct.id} />
         </main>
     );
 }
