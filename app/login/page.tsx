@@ -5,7 +5,7 @@ import type { SubmitEvent } from "react";
 import { AuthContext } from "@/features/auth/AuthContext";
 import { useRouter } from "next/navigation";
 
-//Defines the login API response
+// Defines the login API response
 type LoginResponse = {
     id: number;
     username: string;
@@ -29,7 +29,7 @@ export default function LoginPage() {
         throw new Error("AuthContext is not available");
     }
 
-    //Handles the login form submission
+    // andles the login form submission
     const handleSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
         event.preventDefault();
 
@@ -37,7 +37,7 @@ export default function LoginPage() {
         setError("");
         
         try {
-            //Sends the credentials to DummyJSON
+            // Sends the credentials to DummyJSON
             const response = await fetch("https://dummyjson.com/auth/login", {
                 method: "POST",
                 headers: {
@@ -56,7 +56,7 @@ export default function LoginPage() {
 
             const userData = data as LoginResponse;
 
-            //Updates the global authentication state
+            // Updates the global authentication state
             auth.dispatch({
                 type: "LOGIN_SUCCESS",
                 payload: {
@@ -72,7 +72,7 @@ export default function LoginPage() {
                 },
             });
 
-            //Redirects to the home page
+            // Redirects to the home page
             router.push("/");
 
         } catch (error) {
@@ -120,7 +120,7 @@ export default function LoginPage() {
                 {error && <p>{error}</p>}
 
                 <button type="submit" disabled={loading}>
-                    {loading ? "Logging in... " : "Log in"}
+                    {loading ? "Logging in..." : "Log in"}
                 </button>
             </form>
         </main>

@@ -2,7 +2,7 @@
 
 import { createContext, useReducer, useEffect, type ReactNode, type Dispatch } from "react";
 
-//Defines the user information
+// Defines the user information
 type User = {
     id: number;
     username: string;
@@ -11,7 +11,7 @@ type User = {
     lastName: string;
 };
 
-//Defines the authentication state 
+// Defines the authentication state 
 type AuthState = {
     isAuthenticated: boolean;
     user: User | null;
@@ -20,13 +20,13 @@ type AuthState = {
     isInitialized: boolean; 
 };
 
-//Defines the available authentication actions
+// Defines the available authentication actions
 type AuthAction =
     | { type: "LOGIN_SUCCESS"; payload: { user: User; token: string; refreshToken: string } }
-    | { type: "RESTORE_SESSION"; payload: { user:User; token: string; refreshToken: string } | null }
+    | { type: "RESTORE_SESSION"; payload: { user: User; token: string; refreshToken: string } | null }
     | { type: "LOGOUT" };
 
-//Initial authentication state
+// Initial authentication state
 const initialState: AuthState = {
     isAuthenticated: false,
     user: null,
@@ -35,7 +35,7 @@ const initialState: AuthState = {
     isInitialized: false,
 };
 
-//Updates the authentication state depending on the action
+// Updates the authentication state depending on the action
 function authReducer(state: AuthState, action: AuthAction): AuthState {
     switch (action.type) {
         case "LOGIN_SUCCESS":
@@ -49,7 +49,7 @@ function authReducer(state: AuthState, action: AuthAction): AuthState {
 
         case "RESTORE_SESSION":
             return {
-                isAuthenticated: action.payload !==null,
+                isAuthenticated: action.payload !== null,
                 user: action.payload?.user ?? null,
                 token: action.payload?.token ?? null,
                 refreshToken: action.payload?.refreshToken ?? null,
@@ -67,17 +67,17 @@ function authReducer(state: AuthState, action: AuthAction): AuthState {
     }
 }
 
-//Creates the authentication context
+// Creates the authentication context
 export const AuthContext = createContext<{
     state: AuthState;
     dispatch: Dispatch<AuthAction>;
 } | null>(null);
 
-//Provides the authentication context to child components
+// Provides the authentication context to child components
 export function AuthProvider({ children }: { children: ReactNode }) {
     const [state, dispatch] = useReducer(authReducer, initialState);
 
-    //Restore the saved session when the application loads
+    // Restore the saved session when the application loads
     useEffect(() => {
         const savedSession = localStorage.getItem("marketlens-session");
         

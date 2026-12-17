@@ -31,7 +31,7 @@ async function getProduct(id: string): Promise<Product | null> {
     return response.json();
 }
 
-// Loads and displays the product
+// Server Component that loads the selected product
 async function ProductDetails({
     params,
 }: {
@@ -47,17 +47,19 @@ async function ProductDetails({
         notFound();
     }
 
+    //Passes the products data to the Client Component
     return (
         <ProductDetailsClient product={product} />
     );
 }
 
-// Wraps the dynamic content in Suspense
+// Main Server Component for the product detail page
 export default function ProductDetailPage({
     params,
 }: {
     params: Promise<{ id: string }>;
 }) {
+    //Displays a loading message while the product is loading
     return (
         <Suspense fallback={<p>Loading product...</p>}>
             <ProductDetails params={params} />

@@ -5,8 +5,9 @@ import Image from "next/image";
 import ProductEditForm from "@/features/products/ProductEditForm";
 import { getStoredProducts, saveStoredProduct } from "@/lib/product-storage";
 import ProductDeleteButton from "@/features/products/ProductDeleteButton";
+import Link from "next/link";
 
-//Defines the complete product data
+// Defines the complete product data
 type Product = {
     id: number;
     title: string;
@@ -18,6 +19,7 @@ type Product = {
     thumbnail: string;
 }
 
+// Defines the props recived from the Server Component
 type ProductDetailsClientProps = {
     product: Product;
 };
@@ -25,9 +27,10 @@ type ProductDetailsClientProps = {
 export default function ProductDetailsClient({
     product,
 }: ProductDetailsClientProps) {
+    // Manages the product currently displayed
     const [currentProduct, setCurrentProduct] = useState(product);
 
-    // Restores locally saved changes
+    // Restores locally saved changes when the component loads
     useEffect(() => {
         const storedProducts = getStoredProducts();
 
@@ -43,7 +46,7 @@ export default function ProductDetailsClient({
         }
     }, [product]);
 
-    // Updates the product displayed on screen
+    // Updates the displayed product after an edit
     function handleProductUpdated(updatedProduct: {
         id: number;
         title: string;
@@ -55,11 +58,15 @@ export default function ProductDetailsClient({
             ...updatedProduct,
         }));
 
+        // Saves the updated product in localStorage
         saveStoredProduct(updatedProduct);
     }
 
     return (
         <main>
+            <Link href="/">
+                Back to Catalog
+            </Link>
             <h1>{currentProduct.title}</h1>
             <p>{currentProduct.description}</p>
             <p>Category: {currentProduct.category}</p>
@@ -74,6 +81,7 @@ export default function ProductDetailsClient({
                 height={300}
             />
 
+            {/* Provides product editing functionality */}
             <ProductEditForm
                 product={{
                     id: currentProduct.id,
