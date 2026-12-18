@@ -32,7 +32,7 @@ export default function ProductDeleteButton({productId,}: ProductDeleteButtonPro
 
         try {
             const response = await fetch(
-                `https://dummyjson.com/products/${productId}`,
+                `${process.env.NEXT_PUBLIC_API_URL}/products/${productId}`,
                 {
                     method: "DELETE",
                     headers: {

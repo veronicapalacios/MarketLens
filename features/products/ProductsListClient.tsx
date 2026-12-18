@@ -38,7 +38,7 @@ export default function ProductsListClient({ products: initialProducts }: Produc
             setError("");
 
             try {
-                const url = "https://dummyjson.com/products?limit=30";
+                const url = `${process.env.NEXT_PUBLIC_API_URL}/products?limit=30`;
                 const response = await fetch(url);
                 if (!response.ok) {
                     throw new Error("Error loading products");

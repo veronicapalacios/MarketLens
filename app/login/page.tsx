@@ -38,7 +38,9 @@ export default function LoginPage() {
         
         try {
             // Sends the credentials to DummyJSON
-            const response = await fetch("https://dummyjson.com/auth/login", {
+            const response = await fetch(
+                `${process.env.NEXT_PUBLIC_API_URL}/auth/login`,
+                {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",

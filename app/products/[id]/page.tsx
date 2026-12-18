@@ -21,7 +21,7 @@ async function getProduct(id: string): Promise<Product | null> {
     cacheLife("hours");
 
     const response = await fetch(
-        `https://dummyjson.com/products/${id}`
+        `${process.env.NEXT_PUBLIC_API_URL}/products/${id}`
     );
 
     if (!response.ok) {

@@ -47,7 +47,7 @@ export default function ProductEditForm({ product, onProductUpdated, }: ProductE
 
     try {
         const response = await fetch(
-            `https://dummyjson.com/products/${product.id}`,
+            `${process.env.NEXT_PUBLIC_API_URL}/products/${product.id}`,
             {
                 method: "PUT",
                 headers: {
