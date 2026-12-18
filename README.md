@@ -117,5 +117,5 @@ Claude and ChatGPT are used as support tools—primarily for understanding conce
 
 ## Demo Video
 
-**Video demonstration:** 
+**Video demonstration:** [Watch the MarketLens demo](https://youtu.be/8Qav6YZXHvA)
 
