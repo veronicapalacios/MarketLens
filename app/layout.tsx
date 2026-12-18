@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { AuthProvider } from "@/features/auth/AuthContext";
 import "./globals.css";
+import Link from "next/link";
 
 //Font configuration
 const geistSans = Geist({
@@ -29,6 +30,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         <AuthProvider>
+          <header className="site-header">
+            <Link href="/" className="site-logo">
+                <span>MARKET LENS</span>
+                <small>CURATED SHOPPING EXPERIENCE</small>
+            </Link>
+        </header>
           {children}
         </AuthProvider>
       </body>
